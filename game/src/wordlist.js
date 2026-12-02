@@ -1,7 +1,8 @@
-// The word list and the moves between words. words.txt sits beside the game, one
-// word per line in frequency order (most common first), so a word's line number is
-// its rank: hints prefer common words. The list is a data file, not code: it is
-// fetched from the same static server as the game, never from the network.
+// The word list and the moves between words. words.txt sits beside the game,
+// whitespace-separated words in frequency order (most common first), so a
+// word's index in the list is its rank: hints prefer common words. The list
+// is a data file, not code: it is fetched from the same static server as the
+// game, never from the network.
 import { SEED_LENGTH, TARGET_LENGTH } from './config.js';
 
 /** A small embedded list, used only if words.txt cannot be fetched. */
@@ -66,7 +67,7 @@ export async function loadWordList() {
     const response = await fetch('./words.txt');
     if (!response.ok) throw new Error(`words.txt: ${response.status}`);
     const text = await response.text();
-    const list = text.split('\n').map((w) => w.trim().toLowerCase()).filter((w) => /^[a-z]{3,10}$/.test(w));
+    const list = text.split(/\s+/).map((w) => w.trim().toLowerCase()).filter((w) => /^[a-z]{3,10}$/.test(w));
     if (list.length < 1000) throw new Error('words.txt too short');
     words = list;
     loadedFromFile = true;
